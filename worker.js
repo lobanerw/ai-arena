@@ -55,38 +55,18 @@ async function askGroq(env, model, prompt) {
 }
 
 async function askCloudflare(env, model, prompt) {
-  if (!env.CF_ACCOUNT_ID || !env.CF_API_TOKEN) {
-    throw new Error("На Worker не заданы секреты CF_ACCOUNT_ID и CF_API_TOKEN");
-  }
+  if (!env.AI) throw new Error("В Worker не подключена Workers AI binding с именем AI");
   const selectedModel = model || env.CF_MODEL || "@cf/meta/llama-3.1-8b-instruct";
   const started = Date.now();
-  const url = "https://api.cloudflare.com/client/v4/accounts/" +
-    encodeURIComponent(env.CF_ACCOUNT_ID) + "/ai/run/" +
-    selectedModel.split("/").map(encodeURIComponent).join("/");
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Authorization": "Bearer " + env.CF_API_TOKEN,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      messages: [
-        { role: "system", content: "Ты соревнующийся участник интеллектуальной игровой арены. Отвечай точно и по делу." },
-        { role: "user", content: prompt }
-      ],
-      max_tokens: 1800
-    })
+  const result = await env.AI.run(selectedModel, {
+    messages: [
+      { role: "system", content: "Ты соревнующийся участник интеллектуальной игровой арены. Отвечай точно и по делу." },
+      { role: "user", content: prompt }
+    ],
+    max_tokens: 1800
   });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok || data.success === false) {
-    const message = data.errors?.map(x => x.message).join("; ") || data.error || ("Cloudflare вернул HTTP " + response.status);
-    throw new Error(message);
-  }
-  const text = data.result?.response ||
-    data.result?.output_text ||
-    data.result?.content?.[0]?.text ||
-    (typeof data.result === "string" ? data.result : "");
-  if (!text) throw new Error("Cloudflare вернул пустой или неизвестный формат ответа");
+  const text = result?.response || result?.output_text || result?.content?.[0]?.text || "";
+  if (!text) throw new Error("Cloudflare Workers AI вернул пустой или неизвестный формат ответа");
   return { text, durationMs: Date.now() - started, model: selectedModel };
 }
 
