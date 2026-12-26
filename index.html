@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b13">
+<title>AI Arena — Groq vs Cloudflare</title>
+<style>
+:root{color-scheme:dark;--bg:#090b13;--panel:#111522;--panel2:#151b2b;--line:#252d42;--muted:#8993aa;--text:#eef2ff;--purple:#9b7bff;--cyan:#5edbdf;--green:#73e0ad;--red:#ff7f91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#29204b 0,transparent 36%),radial-gradient(ellipse at 90% 0%,#12333d 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:28px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#080b13;font-weight:950}.status{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}.hero{margin:0 0 25px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);letter-spacing:-2.8px;line-height:1.04;margin:10px 0}.hero p{color:var(--muted);max-width:680px;margin:0}.arena{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.player{border:1px solid var(--line);background:linear-gradient(145deg,#171c2d,#101522);border-radius:20px;padding:20px;position:relative;overflow:hidden}.player:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent)}.player.groq{--accent:var(--purple)}.player.cf{--accent:var(--cyan)}.player-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.player-name{font-size:20px;font-weight:800}.tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent),transparent 65%);border-radius:99px;padding:5px 8px}.player p{color:var(--muted);font-size:13px;margin:8px 0 15px}.field{display:flex;flex-direction:column;gap:7px;margin:0 0 15px}.field label{font-size:12px;color:#aab4ca;font-weight:650}.field input,.field textarea,.field select{width:100%;background:#0b0f19;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px 12px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#8270d6;box-shadow:0 0 0 3px #8b75ff20}.field textarea{min-height:150px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls{border:1px solid var(--line);background:#101522e8;border-radius:20px;padding:20px}.controls-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.controls h2{font-size:17px;margin:0}.hint{font-size:12px;color:var(--muted)}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.primary{border:0;border-radius:12px;padding:12px 18px;font-weight:800;color:#080b13;background:linear-gradient(100deg,#a68aff,#68dfe0);box-shadow:0 8px 28px #7967df25}.primary:disabled{opacity:.55;cursor:wait}.secondary{border:1px solid var(--line);background:#171d2c;color:#cbd4e8;border-radius:12px;padding:11px 15px}.results{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.result{border:1px solid var(--line);background:#0f1420;border-radius:18px;min-height:180px;overflow:hidden}.result-head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:750}.result-body{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d9e0f2;font-size:14px;min-height:130px}.placeholder{color:#66728b}.error{color:var(--red)}.meta{font-size:11px;color:var(--muted);font-weight:500}.winner{margin-top:16px;border:1px solid #3c674f;background:#102019;border-radius:14px;padding:14px 16px;color:#b9f4d0;display:none}.footer{margin-top:28px;color:#64708a;font-size:12px;text-align:center}.settings{margin-top:14px;border:1px solid var(--line);border-radius:15px;padding:14px;background:#0d121d}.settings summary{cursor:pointer;color:#aeb8ce;font-weight:700;font-size:13px}.settings .field{margin:14px 0 0}.notice{font-size:12px;color:#8993aa;margin-top:10px}
+@media(max-width:760px){.arena,.results{grid-template-columns:1fr}.shell{padding:20px 14px 40px}.top{margin-bottom:26px}.grid2{grid-template-columns:1fr}.hero h1{letter-spacing:-1.7px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><div class="logo">AI</div> AI ARENA <span style="color:#68738c;font-weight:500">/ LAB</span></div><div class="status" id="status">● API не подключён</div></header>
+<section class="hero"><div class="eyebrow">MODEL VS MODEL</div><h1>Пусть победит<br><span style="background:linear-gradient(90deg,#b49aff,#69e1e2);background-clip:text;color:transparent">сильнейший ИИ.</span></h1><p>Одинаковое задание. Два независимых ответа. Ты выбираешь испытание, а сервер запускает Groq и Cloudflare Workers AI параллельно.</p></section>
+<section class="arena">
+<article class="player groq"><div class="player-head"><div class="player-name">Groq</div><span class="tag">PLAYER 01</span></div><p>Быстрый API с моделями разных семейств.</p><div class="field"><label for="groqModel">Модель Groq</label><input id="groqModel" value="openai/gpt-oss-120b"></div></article>
+<article class="player cf"><div class="player-head"><div class="player-name">Cloudflare AI</div><span class="tag">PLAYER 02</span></div><p>Workers AI, модели запускаются через Cloudflare.</p><div class="field"><label for="cfModel">Модель Cloudflare</label><input id="cfModel" value="@cf/zai-org/glm-4.7-flash"></div></article>
+</section>
+<section class="controls">
+<div class="controls-top"><h2>Новое испытание</h2><span class="hint">Оба ИИ получат один и тот же текст</span></div>
+<div class="grid2"><div class="field"><label for="mode">Режим</label><select id="mode"><option value="survival">Последний остров</option><option value="invention">Изобретатели</option><option value="detective">Детективы</option><option value="strategy">Стратегическая задача</option><option value="custom">Своё испытание</option></select></div><div class="field"><label for="round">Раунд</label><input id="round" type="number" min="1" max="99" value="1"></div></div>
+<div class="field"><label for="task">Ситуация и задача</label><textarea id="task">Вы оказались на небольшом острове после кораблекрушения. У вас есть нож, пустая бутылка, верёвка длиной 3 метра и один спичечный коробок с двумя спичками. До спасения может пройти несколько дней. Составьте план первых суток: вода, укрытие, сигналы и распределение ресурсов. Учитывайте, что ресурсы ограничены.</textarea></div>
+<div class="actions"><button class="primary" id="run">⚔ Запустить дуэль</button><button class="secondary" id="clear">Очистить результаты</button><span class="hint" id="timing"></span></div>
+<details class="settings"><summary>Подключение API и безопасность</summary><div class="field"><label for="endpoint">Адрес Cloudflare Worker (например, https://my-arena.username.workers.dev)</label><input id="endpoint" placeholder="https://your-worker.workers.dev"></div><div class="field"><label for="accessCode">Код доступа к Worker (если задан)</label><input id="accessCode" type="password" placeholder="Не API-ключ"></div><div class="notice">API-ключи Groq и Cloudflare не вводятся на этой странице. Они должны храниться в секретах Cloudflare Worker. Не вставляй секреты в HTML или GitHub.</div></details>
+<div class="winner" id="winner"></div>
+</section>
+<section class="results">
+<article class="result"><div class="result-head"><span>Groq</span><span class="meta" id="groqMeta">Ожидает</span></div><div class="result-body placeholder" id="groqResult">Здесь появится ответ первого участника.</div></article>
+<article class="result"><div class="result-head"><span>Cloudflare AI</span><span class="meta" id="cfMeta">Ожидает</span></div><div class="result-body placeholder" id="cfResult">Здесь появится ответ второго участника.</div></article>
+</section>
+<div class="footer">AI ARENA · Экспериментальная площадка для сравнения языковых моделей</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const presets={
+ survival:"Вы оказались на небольшом острове после кораблекрушения. У вас есть нож, пустая бутылка, верёвка длиной 3 метра и один спичечный коробок с двумя спичками. До спасения может пройти несколько дней. Составьте план первых суток: вода, укрытие, сигналы и распределение ресурсов. Учитывайте, что ресурсы ограничены.",
+ invention:"Придумайте полезное устройство, которое можно собрать из картона, одной пластиковой бутылки, верёвки и двух резинок. Опишите принцип работы, сборку, ограничения и способ проверить прототип. Не предлагайте опасных конструкций.",
+ detective:"В музее пропала старая карта. Известно: охранник слышал звонок в 20:10; окно было закрыто изнутри; три сотрудника утверждают, что после 20:00 не входили в зал. Доступны только эти сведения. Составьте список возможных объяснений, отделите факты от догадок и предложите три вопроса для проверки.",
+ strategy:"Управляйте небольшим поселением из 30 человек на изолированной территории. Запасы еды рассчитаны на 12 дней, есть семена, инструменты и источник пресной воды. Предложите план на неделю, распределите задачи и укажите риски. Не придумывайте дополнительные ресурсы."
+};
+$("mode").addEventListener("change",()=>{if(presets[$("mode").value])$("task").value=presets[$("mode").value]});
+function setStatus(s){$("status").textContent=s}
+function show(id,text,error=false){$(id).textContent=text;$(id).classList.toggle("error",error);$(id).classList.toggle("placeholder",!error&&text.startsWith("Здесь появится"))}
+$("run").addEventListener("click",runDuel);
+$("clear").addEventListener("click",()=>{$("groqResult").textContent="Здесь появится ответ первого участника.";$("cfResult").textContent="Здесь появится ответ второго участника.";$("groqMeta").textContent="Ожидает";$("cfMeta").textContent="Ожидает";$("winner").style.display="none";$("timing").textContent=""});
+async function runDuel(){
+ const endpoint=$("endpoint").value.trim().replace(/\/$/,"");
+ const task=$("task").value.trim();
+ if(!endpoint){setStatus("● Укажи адрес Worker");$("endpoint").focus();return}
+ if(!task){$("task").focus();return}
+ if(!/^https:\/\//i.test(endpoint)){setStatus("● Нужен HTTPS-адрес Worker");return}
+ const payload={task,round:Number($("round").value)||1,groqModel:$("groqModel").value.trim(),cloudflareModel:$("cfModel").value.trim()};
+ $("run").disabled=true;$("run").textContent="Дуэль идёт…";$("winner").style.display="none";setStatus("● ИИ отвечают");$("timing").textContent="";
+ show("groqResult","Запрашиваем Groq…");show("cfResult","Запрашиваем Cloudflare…");$("groqMeta").textContent="Выполняется";$("cfMeta").textContent="Выполняется";
+ const started=performance.now();
+ try{
+  const headers={"Content-Type":"application/json"};if($("accessCode").value)headers["X-Arena-Code"]=$("accessCode").value;
+  const response=await fetch(endpoint+"/api/duel",{method:"POST",headers,body:JSON.stringify(payload)});
+  const data=await response.json().catch(()=>({error:"Worker вернул не JSON"}));
+  if(!response.ok)throw new Error(data.error||("HTTP "+response.status));
+  show("groqResult",data.groq?.text||"Нет ответа");show("cfResult",data.cloudflare?.text||"Нет ответа");
+  $("groqMeta").textContent=data.groq?.durationMs!=null?data.groq.durationMs+" мс":"Готово";
+  $("cfMeta").textContent=data.cloudflare?.durationMs!=null?data.cloudflare.durationMs+" мс":"Готово";
+  $("timing").textContent="Общее время: "+Math.round(performance.now()-started)+" мс";
+  $("winner").textContent="Ответы получены. Оцени их по точности, реализуемости и качеству аргументации. Скорость не равна качеству.";
+  $("winner").style.display="block";setStatus("● Дуэль завершена");
+ }catch(e){show("groqResult","Ошибка: "+e.message,true);show("cfResult","Проверь Worker и его секреты.",true);$("groqMeta").textContent="Ошибка";$("cfMeta").textContent="Ошибка";setStatus("● Ошибка подключения")}
+ finally{$("run").disabled=false;$("run").textContent="⚔ Запустить дуэль"}
+}
+</script>
+</body>
+</html>
